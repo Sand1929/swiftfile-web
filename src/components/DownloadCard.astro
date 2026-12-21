@@ -1,0 +1,118 @@
+---
+import {
+  DOWNLOAD_ARTIFACTS,
+  SITE_CONFIG,
+  artifactDownloadUrl,
+  checksumsUrl,
+} from "../config/releases";
+
+const defaultArtifact = DOWNLOAD_ARTIFACTS[0];
+const clientArtifacts = DOWNLOAD_ARTIFACTS.map((a) => ({
+  id: a.id,
+  label: a.label,
+  archLabel: a.archLabel,
+  url: artifactDownloadUrl(a),
+}));
+---
+
+<section id="download" class="mx-auto max-w-6xl px-6 py-16">
+  <div class="rounded-2xl border border-slate-200 bg-white p-8 shadow-xs sm:p-10">
+    <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+      <div>
+        <span
+          class="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700"
+        >
+          Release {SITE_CONFIG.releaseTag} &middot; Tax Year {SITE_CONFIG.taxYear}
+        </span>
+        <h2 class="mt-3 text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">
+          Download SwiftFile Desktop
+        </h2>
+        <p class="mt-2 max-w-xl text-sm text-slate-600">
+          The desktop installer includes verified federal and state TaxPacks. No Python install,
+          account, or internet connection required after download.
+        </p>
+      </div>
+
+      <div class="flex flex-col items-start gap-2 sm:items-end">
+        <a
+          id="primary-download-btn"
+          href={artifactDownloadUrl(defaultArtifact)}
+          class="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-700 px-6 py-3.5 text-base font-semibold text-white shadow-sm transition hover:bg-blue-800"
+        >
+          <span>Download for <span id="primary-download-os">{defaultArtifact.label}</span></span>
+        </a>
+        <span id="primary-download-meta" class="font-mono text-xs text-slate-500">
+          {defaultArtifact.archLabel}
+        </span>
+      </div>
+    </div>
+
+    <div class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        DOWNLOAD_ARTIFACTS.map((artifact) => (
+          <a
+            href={artifactDownloadUrl(artifact)}
+            class="group flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-50/70 p-4 transition hover:border-blue-300 hover:bg-blue-50/40"
+          >
+            <div>
+              <div class="text-sm font-semibold text-slate-900 group-hover:text-blue-800">
+                {artifact.label}
+              </div>
+              <div class="mt-1 font-mono text-xs text-slate-500">{artifact.archLabel}</div>
+            </div>
+            <div class="mt-3 truncate font-mono text-[11px] text-slate-400">
+              {artifact.filename}
+            </div>
+          </a>
+        ))
+      }
+    </div>
+
+    <div
+      class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-5 text-xs text-slate-500"
+    >
+      <div>
+        Verify installer integrity with{" "}
+        <a
+          href={checksumsUrl()}
+          class="font-mono font-medium text-blue-700 underline decoration-blue-200 underline-offset-2 hover:text-blue-900"
+        >
+          {SITE_CONFIG.checksumsFilename}
+        </a>{" "}
+        or read our{" "}
+        <a href="/security" class="font-medium text-slate-700 underline underline-offset-2">
+          Security &amp; Verification Guide
+        </a>
+        .
+      </div>
+      <a
+        href={SITE_CONFIG.releasesUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="font-medium text-slate-700 hover:text-slate-950"
+      >
+        All releases on GitHub &rarr;
+      </a>
+    </div>
+  </div>
+</section>
+
+<script is:inline define:vars={{ clientArtifacts }}>
+  (function () {
+    const ua = (navigator.userAgent || "").toLowerCase();
+    let targetId = "macos-arm64";
+    if (ua.includes("win")) {
+      targetId = "windows-x64";
+    } else if (ua.includes("linux") && !ua.includes("android")) {
+      targetId = "linux-x64";
+    }
+    const match = clientArtifacts.find((item) => item.id === targetId);
+    if (!match) return;
+    const btn = document.getElementById("primary-download-btn");
+    const osSpan = document.getElementById("primary-download-os");
+    const metaSpan = document.getElementById("primary-download-meta");
+    if (btn) btn.setAttribute("href", match.url);
+    if (osSpan) osSpan.textContent = match.label;
+    if (metaSpan) metaSpan.textContent = match.archLabel;
+  })();
+</script>

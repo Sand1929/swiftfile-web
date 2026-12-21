@@ -1,0 +1,84 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { SITE_CONFIG, checksumsUrl } from "../config/releases";
+---
+
+<BaseLayout
+  title="Security & Verification — SwiftFile"
+  description="How SwiftFile protects your tax return locally using offline execution, Argon2id + AES-256-GCM encryption, and SHA-256-verified TaxPacks."
+>
+  <section class="mx-auto max-w-4xl px-6 py-16">
+    <h1 class="text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
+      Security, Privacy &amp; Verification
+    </h1>
+    <p class="mt-4 text-base leading-relaxed text-slate-600">
+      Tax returns contain some of the most sensitive data you own. SwiftFile is architected so you
+      never have to trust a remote server with your Social Security number or income history.
+    </p>
+
+    <div class="mt-10 space-y-6">
+      <div class="rounded-2xl border border-slate-200 bg-white p-6">
+        <h2 class="text-lg font-semibold text-slate-950">1. Zero Network Architecture</h2>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">
+          The Tauri desktop shell enforces a strict offline Content Security Policy (
+          <code class="rounded bg-slate-100 px-1.5 py-0.5 text-xs">connect-src 'none'</code>). The
+          UI communicates with the local Python rules engine strictly over{" "}
+          <code class="rounded bg-slate-100 px-1.5 py-0.5 text-xs">stdin</code>/
+          <code class="rounded bg-slate-100 px-1.5 py-0.5 text-xs">stdout</code> JSON-RPC—no local
+          HTTP server or TCP socket is ever opened.
+        </p>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 bg-white p-6">
+        <h2 class="text-lg font-semibold text-slate-950">
+          2. Encrypted <code>.swiftfile</code> Return Containers
+        </h2>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">
+          Saved returns are encrypted with <strong>AES-256-GCM</strong> using a 256-bit key derived
+          from your passphrase via <strong>Argon2id</strong> (random salt and nonce per save). The
+          unencrypted file header stores only non-sensitive metadata (tax year and timestamp)—zero
+          PII—and is cryptographically bound as Additional Authenticated Data (AAD). Writes are
+          atomic with rotating <code>.bak</code> backups.
+        </p>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 bg-white p-6">
+        <h2 class="text-lg font-semibold text-slate-950">
+          3. Sandboxed, SHA-256-Verified TaxPacks
+        </h2>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">
+          Before executing any tax rule, SwiftFile verifies every file's SHA-256 digest against{" "}
+          <code>taxpack.json</code> and statically validates the restricted-Python AST to block
+          imports, file I/O, network calls, and unsafe builtins.
+        </p>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 bg-white p-6">
+        <h2 class="text-lg font-semibold text-slate-950">4. Verifying Your Download</h2>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">
+          Download{" "}
+          <a href={checksumsUrl()} class="font-mono text-blue-700 underline">
+            {SITE_CONFIG.checksumsFilename}
+          </a>{" "}
+          from the{" "}
+          <a
+            href={SITE_CONFIG.releasesUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-blue-700 underline"
+          >
+            GitHub release
+          </a>{" "}
+          and verify your installer locally before opening it:
+        </p>
+        <pre
+          class="mt-4 overflow-x-auto rounded-xl bg-slate-900 p-4 font-mono text-xs text-slate-100"
+        ><code># macOS / Linux
+shasum -a 256 -c SHA256SUMS.txt --ignore-missing
+
+# Windows (PowerShell)
+Get-FileHash .\SwiftFile_*.msi -Algorithm SHA256</code></pre>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,132 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import DownloadCard from "../components/DownloadCard.astro";
+import HowItWorks from "../components/HowItWorks.astro";
+import SupportedForms from "../components/SupportedForms.astro";
+import { SITE_CONFIG } from "../config/releases";
+
+const pillars = [
+  {
+    title: "100% Local & Offline",
+    body: "Everything runs natively on your desktop with a strict offline Content Security Policy and zero telemetry. Your SSN, W-2s, and brokerage statements never touch a remote server.",
+  },
+  {
+    title: "Open-Source & Auditable",
+    body: "Every tax rule is deterministic, plain-text, and committed in git. Click any calculated line to see its inputs, the tax table entry, and the relevant IRS or state instructions.",
+  },
+  {
+    title: "Encrypted .swiftfile Storage",
+    body: "Saved returns use passphrase-protected local containers encrypted with Argon2id key derivation and AES-256-GCM authenticated encryption—zero PII stored in plaintext.",
+  },
+  {
+    title: "Actually Free, Forever",
+    body: "No 'Simple Return Only' bait-and-switch. Capital gains, Schedules A, C, D, and E, HSAs, and supported state returns are included free under the MIT license.",
+  },
+];
+
+const faqs = [
+  {
+    q: "How do I file my federal and state returns?",
+    a: "SwiftFile fills out official federal and state forms and puts the PDFs in filing order so you can print and mail them. To file online, use the Copy-Paste Companion to enter your figures line by line in IRS Free File Fillable Forms or a supported state filing portal.",
+  },
+  {
+    q: "Does SwiftFile send my W-2 or tax data to an AI or cloud API?",
+    a: "Never. SwiftFile has zero LLM dependencies and makes zero outbound network calls at runtime. All document parsing, tax calculation, encryption, and PDF filling run deterministically on your own machine.",
+  },
+  {
+    q: "Can I verify how a tax number was calculated?",
+    a: "Yes. Every calculated line in Forms Mode has an 'Explain' button that shows the source W-2 or 1099 boxes, related form lines, tax table rows, and excerpts from IRS or state instructions.",
+  },
+  {
+    q: "How are tax rules kept accurate?",
+    a: "Tax rules and lookup tables are packaged into SHA-256-verified TaxPacks and validated against statutory reference models and official government instructions. Exact cent-based Decimal arithmetic prevents binary floating-point rounding bugs.",
+  },
+];
+---
+
+<BaseLayout title="SwiftFile — Free, Local, Open-Source Tax Software">
+  <!-- Hero -->
+  <section class="border-b border-slate-200/80 bg-white">
+    <div class="mx-auto max-w-6xl px-6 py-20 sm:py-28">
+      <div class="flex flex-col justify-between gap-10 lg:flex-row lg:items-center">
+        <div class="max-w-3xl">
+          <div
+            class="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50/70 px-3.5 py-1 text-xs font-semibold text-blue-800"
+          >
+            <span>Tax Year {SITE_CONFIG.taxYear}</span>
+            <span>&middot;</span>
+            <span>Federal + State</span>
+            <span>&middot;</span>
+            <span>MIT Open Source</span>
+          </div>
+
+          <h1 class="mt-6 text-4xl font-bold tracking-tight text-slate-950 sm:text-5xl lg:text-6xl">
+            Free, local, deterministic tax software.
+          </h1>
+
+          <p class="mt-6 text-lg leading-relaxed text-slate-600 sm:text-xl">
+            Prepare your federal and state returns privately on your own computer. Import your
+            W-2s and 1099s locally, trace every calculation to official tax instructions, and
+            export ready-to-file PDFs and portal guides—with zero cloud uploads and zero upsell fees.
+          </p>
+
+          <div class="mt-9 flex flex-wrap items-center gap-4">
+            <a
+              href="#download"
+              class="inline-flex items-center justify-center rounded-xl bg-blue-700 px-6 py-3.5 text-base font-semibold text-white shadow-sm transition hover:bg-blue-800"
+            >
+              Download for Desktop
+            </a>
+            <a
+              href={SITE_CONFIG.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-6 py-3.5 text-base font-semibold text-slate-800 transition hover:bg-slate-50"
+            >
+              Inspect Source on GitHub
+            </a>
+          </div>
+        </div>
+
+        <div class="hidden shrink-0 lg:flex lg:items-center lg:justify-center">
+          <div class="rounded-3xl border border-slate-200 bg-slate-50/80 p-8 shadow-xs">
+            <img src="/logo.svg" alt="SwiftFile" class="h-44 w-44 object-contain" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Trust Pillars -->
+      <div class="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          pillars.map((pillar) => (
+            <div class="rounded-xl border border-slate-200 bg-slate-50/60 p-5">
+              <h2 class="text-sm font-semibold text-slate-950">{pillar.title}</h2>
+              <p class="mt-2 text-sm leading-relaxed text-slate-600">{pillar.body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <DownloadCard />
+  <HowItWorks />
+  <SupportedForms />
+
+  <!-- FAQ -->
+  <section id="faq" class="mx-auto max-w-6xl px-6 py-16">
+    <h2 class="text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">
+      Frequently asked questions
+    </h2>
+    <div class="mt-8 grid gap-6 md:grid-cols-2">
+      {
+        faqs.map((item) => (
+          <div class="rounded-2xl border border-slate-200 bg-white p-6">
+            <h3 class="text-base font-semibold text-slate-950">{item.q}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">{item.a}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,106 @@
+---
+import "../styles/global.css";
+import { SITE_CONFIG } from "../config/releases";
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = "Prepare federal and state tax returns on your own computer with SwiftFile. Free, open-source tax software with no cloud uploads. State coverage varies.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased">
+    <header class="sticky top-0 z-30 border-b border-slate-200/80 bg-white/90 backdrop-blur">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-3.5">
+        <a href="/" class="flex items-center gap-2.5 font-semibold tracking-tight text-slate-950">
+          <img src="/logo.svg" alt="SwiftFile" class="h-9 w-9 object-contain" />
+          <span class="text-lg">SwiftFile</span>
+          <span
+            class="rounded-full border border-slate-200 bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600"
+          >
+            TY {SITE_CONFIG.taxYear}
+          </span>
+        </a>
+
+        <nav class="flex items-center gap-6 text-sm font-medium text-slate-600">
+          <a href="/#how-it-works" class="hover:text-slate-950">How It Works</a>
+          <a href="/#forms" class="hover:text-slate-950">Supported Forms</a>
+          <a href="/security" class="hover:text-slate-950">Security</a>
+          <a href="/#faq" class="hover:text-slate-950">FAQ</a>
+          <a
+            href={SITE_CONFIG.repoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hover:text-slate-950"
+          >
+            GitHub
+          </a>
+          <a
+            href="/#download"
+            class="rounded-lg bg-blue-700 px-3.5 py-2 text-sm font-semibold text-white shadow-xs transition hover:bg-blue-800"
+          >
+            Download
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="mt-20 border-t border-slate-200 bg-white">
+      <div class="mx-auto max-w-6xl px-6 py-10 text-sm text-slate-500">
+        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+          <div class="flex items-center gap-2 font-medium text-slate-700">
+            <img src="/logo.svg" alt="SwiftFile" class="h-6 w-6 object-contain" />
+            <span>SwiftFile</span>
+            <span>&middot;</span>
+            <span>MIT Licensed Open Source</span>
+          </div>
+          <div class="flex flex-wrap gap-5">
+            <a href="/#download" class="hover:text-slate-900">Downloads</a>
+            <a href="/security" class="hover:text-slate-900">Security &amp; Checksums</a>
+            <a
+              href={SITE_CONFIG.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:text-slate-900"
+            >
+              Source Code
+            </a>
+            <a
+              href={SITE_CONFIG.releasesUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:text-slate-900"
+            >
+              Releases
+            </a>
+          </div>
+        </div>
+        <p class="mt-6 text-xs leading-relaxed text-slate-400">
+          SwiftFile is open-source tax preparation software and does not provide legal, accounting,
+          or CPA advice. Always review your generated forms and schedules before submitting to the
+          IRS or state tax authorities.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
